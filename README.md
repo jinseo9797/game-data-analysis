@@ -16,6 +16,19 @@
 - **대상** · 출시 전에 한 번이라도 70레벨로 관측된 ID 4,123개입니다. 대만 출시일인 2008년 11월 18일 자정을 분석 경계로 가정했습니다. [블리자드 지역별 출시일 발표](https://investor.activision.com/news-releases/news-release-details/world-warcraftr-wrath-lich-kingtm-shatters-day-1-sales-record)
 - **그룹** · 10월 21일~11월 17일을 7일씩 나눠 기록이 있는 주 수를 셌습니다. 한 주에 여러 번 관측돼도 한 주로 집계합니다.
 
+## SSMS에서 실행하기
+
+`WoWAnalytics.dbo.avatar_raw`에 원본을 적재한 뒤 [공통 준비](sql/00_prepare.sql)를 한 번 실행합니다. 이어서 원하는 분석 파일의 내용을 **같은 쿼리 창**에 붙여 넣고 실행합니다. 새 연결을 열었다면 공통 준비부터 다시 실행합니다.
+
+| 질문 | 실행 파일 |
+|---|---|
+| 출시 후 28일 안에 돌아왔을까요? | [01 재관측률](sql/01_return_rate.sql) |
+| 복귀 둘째 주에도 보였을까요? | [02 둘째 주 활동](sql/02_week_two.sql) |
+| 복귀 후 어디까지 성장했을까요? | [03 최고 레벨 분포](sql/03_level_growth.sql) |
+| 70 미만으로 관측된 ID의 직업은 무엇이었을까요? | [04 직업 검증](sql/04_class_check.sql) |
+
+기존 결과를 한 번에 재현하려면 [전체 실행본](sql/retention_results.sql)을 사용합니다.
+
 ## 1. 출시 후 28일 안에 누가 돌아왔을까요?
 
 ![출시 전 활동별 28일 내 재관측률을 비교한 Tableau 막대그래프](images/tableau-return-rate.png)
