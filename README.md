@@ -116,5 +116,3 @@ Kaggle의 `wowah_data.csv`를 헤더 제외 10,826,734행으로 읽고, SSMS 적
 | 4주 관측 공백 | 1,489 | 334 | 174 | 100 |
 
 138행 차이가 발생한 원인은 확인되지 않았습니다. 비교한 네 지표에서는 차이가 없었고, 4주 공백 그룹의 재관측률도 두 자료 모두 22.43%였습니다.
-
-[주 단위 관측 집계 참고](https://github.com/davide97l/WoW-dataset-analysis) · [질문별 보고서 구성 참고](https://github.com/Athanasios-Sakatziadis/World-of-Warcraft-Data-Analysis)
