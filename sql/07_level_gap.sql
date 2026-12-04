@@ -3,6 +3,7 @@
 USE WoWAnalytics;
 GO
 
+DROP TABLE IF EXISTS #gap;
 DECLARE @launch date = '20081118';
 
 WITH obs AS (
@@ -27,15 +28,17 @@ gap AS (
       AND first_71plus IS NOT NULL
       AND first_71plus >= first_70
 )
+SELECT * INTO #gap FROM gap;   -- CTE는 바로 다음 문장에서만 쓸 수 있어 임시 테이블에 저장
+
 -- 1) 대상 ID 수와 중앙값(일)
 SELECT DISTINCT
        COUNT(*) OVER () AS ids,
        PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gap_days) OVER () AS median_gap_days
-FROM gap;
+FROM #gap;
 
 -- 2) 71 이상 최초 관측이 출시일 이후인 비율 (확장팩 대기 기간이 간격에 섞였는지 확인)
 SELECT COUNT(*) AS ids,
        SUM(CASE WHEN first_71plus >= @launch THEN 1 ELSE 0 END) AS first_71plus_after_launch,
        CAST(100.0 * SUM(CASE WHEN first_71plus >= @launch THEN 1 ELSE 0 END) / COUNT(*) AS decimal(5,2)) AS pct_after_launch
-FROM gap;
+FROM #gap;
 GO
