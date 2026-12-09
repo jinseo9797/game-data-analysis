@@ -1,4 +1,4 @@
--- 3. 복귀 후 14일간 최고 관측 레벨
+-- 3. 복귀 후 14일간 최고 레벨 분포
 WITH bands AS (
     SELECT activity_group,
            CASE WHEN highest_level < 70 THEN N'70 미만'
