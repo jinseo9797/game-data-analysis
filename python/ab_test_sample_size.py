@@ -1,7 +1,7 @@
 """복귀 안내 A/B 테스트 설계: 그룹당 필요한 표본 크기와 최소 검출 효과(MDE) 계산 (scipy 사용).
 
 이 프로젝트에서 실험을 수행하지는 않았습니다. 기준 복귀율은 retention_stats.py의
-4주 공백 그룹, 기준일 10개 합산 값(1,667 / 8,431)입니다.
+4주 내내 안 보인 그룹, 기준일 10개 합산 값(1,667 / 8,431)입니다.
 양측 검정, 두 그룹 같은 인원, 정규근사(두 비율 z검정)를 가정합니다.
 """
 from math import sqrt
@@ -37,7 +37,7 @@ for lift in (0.02, 0.03, 0.05):
     n = sample_size_per_group(baseline, baseline + lift)
     print(f"+{100 * lift:.0f}%p ({100 * baseline:.2f}% -> {100 * (baseline + lift):.2f}%): 그룹당 약 {n:,.0f}명")
 
-print("\n== 2) 이 데이터의 4주 공백 그룹(1,489개 ID)을 반으로 나눈다면")
+print("\n== 2) 이 데이터의 4주 내내 안 보인 그룹(1,489개 ID)을 반으로 나눈다면")
 n_half = 1489 // 2
 mde = minimum_detectable_effect(baseline, n_half)
 print(f"그룹당 {n_half}명 -> 잡아낼 수 있는 최소 상승 폭: 약 {100 * mde:.1f}%p")
